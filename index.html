@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOLDEN TABLE | Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">GOLDEN<span>TABLE.</span></a>
+  <nav>
+    <a href="#home">Bosh sahifa</a>
+    <a href="#menu">Menyu</a>
+    <a href="#about">Biz haqimizda</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">
+    Savatcha <span id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="gold">PREMIUM RESTAURANT</p>
+    <h1>Ta'm va nafislik<br>bir joyda.</h1>
+    <p>Har bir taomda o'zgacha ta'm, har bir lahzada unutilmas taassurot.</p>
+    <a href="#menu" class="main-btn">Menyuni ko'rish</a>
+    <p class="table-info" id="tableInfo"></p>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-title">
+    <p class="gold">BIZNING TAOMLAR</p>
+    <h2>Maxsus menyu</h2>
+    <p>O'zingiz yoqtirgan taomni tanlang.</p>
+  </div>
+
+  
+
+<div class="categories">
+  <button class="category active" onclick="filterMenu('all',this)">Barchasi</button>
+  <button class="category" onclick="filterMenu('national',this)">Milliy taomlar</button>
+  <button class="category" onclick="filterMenu('fastfood',this)">Fast food</button>
+  <button class="category" onclick="filterMenu('salad',this)">Salatlar</button>
+  <button class="category" onclick="filterMenu('drink',this)">Ichimliklar</button>
+  <button class="category" onclick="filterMenu('coffee',this)">Kofe</button>
+  <button class="category" onclick="filterMenu('tea',this)">Choylar</button>
+  <button class="category" onclick="filterMenu('dessert',this)">Desertlar</button>
+</div>
+
+<div class="food-grid" id="foodGrid"></div>
+
+</section>
+
+<section class="about" id="about">
+  <p class="gold">GOLDEN TABLE</p>
+  <h2>Bizning maqsadimiz — sizga<br>unutilmas ta'm ulashish.</h2>
+  <p>Sifatli mahsulotlar, professional xizmat va ajoyib muhit.</p>
+</section>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Savatcha</h2>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-bottom">
+    <h3>Jami: <span id="totalPrice">0</span> so'm</h3>
+    <button class="main-btn checkout" onclick="placeOrder()">Buyurtma berish</button>
+    <p id="orderMessage"></p>
+  </div>
+</aside>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>
