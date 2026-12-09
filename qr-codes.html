@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDEN TABLE — QR kodlar</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body {
+  margin: 0;
+  padding: 30px;
+  background: #101010;
+  color: #d4af37;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { margin-bottom: 8px; }
+p { color: #ccc; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+.card {
+  background: #1c1c1c;
+  border: 1px solid #b9973e;
+  border-radius: 12px;
+  padding: 20px;
+}
+.qr {
+  background: white;
+  padding: 12px;
+  width: 150px;
+  margin: 15px auto;
+  display: flex;
+  justify-content: center;
+}
+button {
+  background: #d4af37;
+  color: #111;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+@media print {
+  body { background: white; color: black; padding: 10px; }
+  .card { background: white; color: black; break-inside: avoid; }
+  .card button { display: none; }
+  h1, p { color: black; }
+}
+</style>
+</head>
+<body>
+
+<h1>GOLDEN TABLE</h1>
+<p>Restoranimizning 10 ta stoli uchun QR-kodlar</p>
+
+<div class="grid" id="qrGrid"></div>
+
+<button onclick="window.print()">Barchasini chop etish</button>
+
+<script>
+const grid = document.getElementById("qrGrid");
+
+// Saytning joriy manzilini asos qilib oladi
+const menuUrl = window.location.origin + "/";
+
+for (let i = 1; i <= 10; i++) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h2>${i}-STOL</h2>
+    <div class="qr" id="qr${i}"></div>
+    <button onclick="downloadQR(${i})">QR-kodni yuklash</button>
+  `;
+
+  grid.appendChild(card);
+
+  new QRCode(document.getElementById("qr" + i), {
+    text: menuUrl + "?table=" + i,
+    width: 150,
+    height: 150,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function downloadQR(number) {
+  const qr = document.querySelector("#qr" + number + " img");
+  if (!qr) return;
+
+  const link = document.createElement("a");
+  link.href = qr.src;
+  link.download = "GOLDEN-TABLE-" + number + "-stol.png";
+  link.click();
+}
+</script>
+
+</body>
+</html>
