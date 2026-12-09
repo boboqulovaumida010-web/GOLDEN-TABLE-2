@@ -1,5 +1,12 @@
 
-const socket = io();
+const socket = typeof io !== "undefined" ? io() : {
+  on: () => {},
+  emit: (event, data, callback) => {
+    if (typeof callback === "function") {
+      callback({ success: false });
+    }
+  }
+};
 
 // MAHSULOTLAR
 const products = [
